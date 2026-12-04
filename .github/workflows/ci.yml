@@ -6,14 +6,11 @@ name: CI
 on:
   push:
     branches: [main]
-    # A docs-only change cannot break the gate. No branch protection requires this workflow's checks.
+    # Docs-only pushes can skip the duplicate run. PRs always report the required checks.
     paths-ignore:
       - "docs/**"
       - "**/*.md"
   pull_request:
-    paths-ignore:
-      - "docs/**"
-      - "**/*.md"
 
   # Manual runs, so a commit can be verified without a dummy push. Added 2026-08-06 during a
   # GitHub Actions incident whose recovery plan was to throttle webhook triggers: pushes landed on
